@@ -36,3 +36,14 @@ In enforce mode an unreachable `/admit` **fails closed**. Retries (default 3, tr
 No endpoint wired (`ADMIT_ENDPOINT` unset and no `Endpoint`) → the decision is **AWAITING**; it never fabricates a pass or a block it cannot prove.
 
 Authority enters at exactly one point, and it is a human's. This library only ever *asks*.
+
+## MCP side door
+
+Barycenters also exposes a live MCP endpoint — a **side door**, not a wrap of every tool:
+
+- Host: `https://barycenters-admit.fly.dev/mcp/` (never the bare `fly.dev` host)
+- Transport: Streamable HTTP
+- Tools: `admit`, `check_readiness`
+- Spec: <https://barycenters.ai/adapters>
+
+A `GET` without `Accept: text/event-stream` returns **406** (JSON-RPC `-32600`, "Not Acceptable: Client must accept text/event-stream"). That is protocol, not an outage.
